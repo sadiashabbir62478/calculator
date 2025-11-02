@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraction Calculator</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Fraction Calculator</h2>
+    <label>Fraction 1: <input type="text" id="frac1" placeholder="e.g., 1/2"></label>
+    <label>Fraction 2: <input type="text" id="frac2" placeholder="e.g., 3/4"></label>
+    <label>Operation:
+      <select id="fraction-op">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (×)</option>
+        <option value="/">Division (÷)</option>
+      </select>
+    </label>
+    <button onclick="calculateFraction()">Calculate</button>
+    <div id="fraction-result" class="result"></div>
+    <a class="back-button" href="index.html">Back to Home</a>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

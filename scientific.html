@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    #scientific-display {
+      width: 100%;
+      padding: 16px;
+      font-size: 28px;
+      text-align: right;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: #f9f9f9;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .buttons button {
+      padding: 16px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e0e0e0;
+      transition: background 0.2s ease;
+    }
+
+    .buttons button:hover {
+      background: #d4d4d4;
+    }
+
+    .buttons button.operator {
+      background: #4285f4;
+      color: white;
+    }
+
+    .buttons button.operator:hover {
+      background: #3367d6;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      background: #555;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .back-button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Scientific Calculator</h2>
+    <input type="text" id="scientific-display" readonly />
+    <div class="buttons">
+      <button onclick="sciPress('sin')">sin</button>
+      <button onclick="sciPress('cos')">cos</button>
+      <button onclick="sciPress('tan')">tan</button>
+      <button onclick="sciPress('sqrt')">√</button>
+
+      <button onclick="sciPress('log')">log</button>
+      <button onclick="sciPress('ln')">ln</button>
+      <button onclick="sciPress('^')">^</button>
+      <button onclick="sciPress('pi')">π</button>
+
+      <button onclick="sciPress('7')">7</button>
+      <button onclick="sciPress('8')">8</button>
+      <button onclick="sciPress('9')">9</button>
+      <button onclick="sciPress('/')" class="operator">÷</button>
+
+      <button onclick="sciPress('4')">4</button>
+      <button onclick="sciPress('5')">5</button>
+      <button onclick="sciPress('6')">6</button>
+      <button onclick="sciPress('*')" class="operator">×</button>
+
+      <button onclick="sciPress('1')">1</button>
+      <button onclick="sciPress('2')">2</button>
+      <button onclick="sciPress('3')">3</button>
+      <button onclick="sciPress('-')" class="operator">−</button>
+
+      <button onclick="sciPress('0')">0</button>
+      <button onclick="sciPress('.')">.</button>
+      <button onclick="sciPress('=')">=</button>
+      <button onclick="sciPress('+')" class="operator">+</button>
+    </div>
+    <a class="back-button" href="index.html">← Back to Home</a>
+  </div>
+
+  <script>
+    let sciExp = "";
+    function sciPress(val) {
+      const display = document.getElementById("scientific-display");
+      if (val === "pi") val = Math.PI.toString();
+      if (val === "=") {
+        try {
+          sciExp = eval(sciExp).toString();
+        } catch {
+          sciExp = "Error";
+        }
+      } else if (["sin", "cos", "tan", "log", "ln", "sqrt"].includes(val)) {
+        try {
+          const num = parseFloat(sciExp);
+          const fn = {
+            sin: Math.sin,
+            cos: Math.cos,
+            tan: Math.tan,
+            log: Math.log10,
+            ln: Math.log,
+            sqrt: Math.sqrt
+          }[val];
+          sciExp = fn(num).toString();
+        } catch {
+          sciExp = "Error";
+        }
+      } else if (val === "^") {
+        sciExp += "**";
+      } else {
+        sciExp += val;
+      }
+      display.value = sciExp;
+    }
+  </script>
+</body>
+</html>

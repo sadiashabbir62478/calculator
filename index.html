@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Suite</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="loader" id="loader"></div>
+
+  <div class="container" id="main" style="display:none">
+    <h1>Welcome to Calculator Suite</h1>
+    <div class="cards">
+      <a href="standard.html" class="card">Standard Calculator</a>
+      <a href="scientific.html" class="card">Scientific Calculator</a>
+      <a href="percentage.html" class="card">Percentage Calculator</a>
+      <a href="volume.html" class="card">Volume Calculator</a>
+      <a href="fraction.html" class="card">Fraction Calculator</a>
+      <a href="triangle.html" class="card">Triangle Calculator</a>
+      <a href="stddev.html" class="card">Standard Deviation Calculator</a>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    });
+  </script>
+</body>
+</html>

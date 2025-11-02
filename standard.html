@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Standard Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    #standard-display {
+      width: 100%;
+      padding: 16px;
+      font-size: 28px;
+      text-align: right;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: #f9f9f9;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .buttons button {
+      padding: 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e0e0e0;
+      transition: background 0.2s ease;
+    }
+
+    .buttons button:hover {
+      background: #d4d4d4;
+    }
+
+    .buttons button.operator {
+      background: #4285f4;
+      color: white;
+    }
+
+    .buttons button.operator:hover {
+      background: #3367d6;
+    }
+
+    .buttons button.control {
+      background: #f44336;
+      color: white;
+    }
+
+    .buttons button.control:hover {
+      background: #c62828;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 20px;
+      background: #555;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .back-button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Standard Calculator</h2>
+    <input type="text" id="standard-display" readonly />
+
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button class="operator" onclick="press('/')">÷</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button class="operator" onclick="press('*')">×</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button class="operator" onclick="press('-')">−</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button class="operator" onclick="press('+')">+</button>
+
+      <button class="control" onclick="clearDisplay()">AC</button>
+      <button class="control" onclick="delLast()">DEL</button>
+    </div>
+
+    <a class="back-button" href="index.html">← Back to Home</a>
+  </div>
+
+  <script>
+    let expression = "";
+
+    function press(value) {
+      expression += value;
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      document.getElementById("standard-display").value = expression;
+    }
+
+    function clearDisplay() {
+      expression = "";
+      updateDisplay();
+    }
+
+    function delLast() {
+      expression = expression.slice(0, -1);
+      updateDisplay();
+    }
+
+    function calculate() {
+      try {
+        expression = eval(expression).toString();
+      } catch {
+        expression = "Error";
+      }
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>
